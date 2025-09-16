@@ -1,0 +1,37 @@
+Build a simple web app where users can: 
+1. Upload a CSV file.
+2. See basic data summary (rows, columns, datatypes).
+3. View descriptive statistics (mean, median, min, max).
+4. Apply simple filters/search.
+5. Plot basic charts (bar, line, histogram) from selected columns.
+
+This will combine Flask (web server + UI) with Pandas (data analysis)
+and Matplotlib (visualization).
+
+Tools & Packages Needed
+
+Backend
+
+- Flask → Web framework.
+- Werkzeug (comes with Flask) → for file uploads.
+- Pandas → For reading and analyzing CSV.
+- Matplotlib → For plotting charts.
+- Numpy (dependency for Pandas).
+
+Frontend
+
+- HTML/CSS (for templates).
+- Bootstrap (optional, for styling).
+- Jinja2 (comes with Flask) → for rendering data in templates.
+
+1. User opens homepage (/).
+2. Uploads CSV → stored in /uploads/.
+3. Pandas reads CSV → generates:
+- Data preview (first 10 rows).
+- Summary (rows, columns, nulls).
+- Stats (mean, median, etc.).
+4. User can:
+
+- Filter by column value.
+- Choose column → generate chart.
+5. Flask renders results back in template.

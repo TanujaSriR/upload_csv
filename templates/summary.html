@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Summary</title>
+</head>
+<body>
+    <h2>File:{{filename}}</h2>
+    <p><b>Rows:</b>{{rows}}</p>
+    <p><b>Columns:</b>{{cols}}</p>
+    <h3>Data Types</h3>
+    <ul>
+        {% for col,dtype in datatypes.items() %}
+           <li>{{col}}:{{dtype}}</li>
+        {% endfor %}
+    </ul>
+    <h3>Missing values</h3>
+    <ul>
+        {% for col, null in nulls.items() %}
+           <li>{{col}}:{{null}}</li>
+        {% endfor %}
+    </ul>
+    <h3>Preview (first 10 rows)</h3>
+    {{preview | safe}}
+    <h3>Statistics Mean,Median,Mode</h3>
+    <table border="1" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Statistic</th>
+            {% for col in custom_stats['Mean'].keys() %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for stat, values in custom_stats.items() %}
+        <tr>
+            <td>{{ stat }}</td>
+            {% for col, val in values.items() %}
+                <td>{{ val }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
